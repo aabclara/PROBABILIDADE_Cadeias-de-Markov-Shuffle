@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalho de Probabilidade - Cadeias de Markov</title>
+
+    <!-- Tipografia premium: Geist e Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;700&family=Geist:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS DE DESIGN SYSTEM (Identidade eMastered)
+           ========================================================================== */
+        :root {
+            --bg-darker: #0B0B0C;
+            --bg-lighter: #141416;
+            --card-bg-dark: #141416;
+            --card-bg-light: #1D1D20;
+            --card-border: rgba(255, 255, 255, 0.05);
+            --card-border-hover: rgba(255, 42, 75, 0.3);
+            --text-primary: #EEEEEE;
+            --text-secondary: #A0A0A5;
+            --accent: #FF2A4B;
+            --accent-glow: rgba(255, 42, 75, 0.12);
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           2. CONFIGURAÇÕES GERAIS E ROLAGEM CONTINUA
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-darker);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           3. BARRA DE PROGRESSO DE SCROLL & HEADER FIXO
+           ========================================================================== */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.03);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            transition: width 0.1s ease-out;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-symbol {
+            width: 32px;
+            height: 32px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #FFF;
+            box-shadow: 0 0 15px rgba(255, 42, 75, 0.4);
+        }
+
+        .presentation-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+        }
+
+        /* Sidebar flutuante com texto vertical dinâmico */
+        .sidebar-text {
+            position: fixed;
+            left: 40px;
+            bottom: 120px;
+            transform: rotate(-90deg);
+            transform-origin: left bottom;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border-left: 2px solid var(--accent);
+            padding-left: 10px;
+            z-index: 90;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* ==========================================================================
+           4. SEÇÕES DO SITE (Landing Page)
+           ========================================================================== */
+        section {
+            min-height: 100vh;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            padding: 140px 100px 100px 100px;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* Variações de fundo conforme rolagem (Ritmo Visual) */
+        section:nth-child(odd) {
+            background-color: var(--bg-darker);
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-lighter);
+        }
+
+        /* Layout centralizado para Hero */
+        section.hero-section {
+            grid-template-columns: 1fr;
+            text-align: center;
+            max-width: 100%;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Layout de largura total com fluxo vertical */
+        section.full-width-section {
+            grid-template-columns: 1fr;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .impacto-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        /* Glow dinâmico de fundo em cada seção */
+        .glow-effect {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(11, 11, 12, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        section:nth-child(odd) .glow-effect {
+            top: -10%;
+            right: -5%;
+        }
+
+        section:nth-child(even) .glow-effect {
+            bottom: -10%;
+            left: -5%;
+            opacity: 0.7;
+        }
+
+        /* Animação de revelação gradual de conteúdo ao rolar (Reveal on Scroll) */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 2;
+        }
+
+        .revealed .reveal-element {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Atraso sequencial para filhos de elementos que se revelam */
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* ==========================================================================
+           5. ELEMENTOS DE DESIGN INTERNOS
+           ========================================================================== */
+        .content-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .visual-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 25px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .slide-number {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-number::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background-color: var(--accent);
+            display: inline-block;
+        }
+
+        .slide-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .slide-title span {
+            color: var(--accent);
+        }
+
+        .slide-description {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-top: -5px;
+            margin-bottom: 15px;
+        }
+
+        .author-box {
+            margin-top: 30px;
+            padding: 20px 40px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .author-names {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .author-institution {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Lista de Tópicos */
+        .topic-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .topic-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: rgba(255, 42, 75, 0.1);
+            border: 1px solid rgba(255, 42, 75, 0.2);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .topic-text h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .topic-text p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Cards em Grafite */
+        .premium-card {
+            background-color: var(--card-bg-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        section:nth-child(even) .premium-card {
+            background-color: var(--card-bg-light);
+        }
+
+        .premium-card:hover {
+            border-color: var(--card-border-hover);
+            box-shadow: 0 15px 35px rgba(255, 42, 75, 0.04);
+        }
+
+        .card-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Matrizes Matemáticas */
+        .matrix-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            font-family: var(--font-mono);
+        }
+
+        .matrix-brackets {
+            border-left: 2px solid var(--text-primary);
+            border-right: 2px solid var(--text-primary);
+            padding: 0 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            border-radius: 6px;
+        }
+
+        .matrix-brackets::before,
+        .matrix-brackets::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 2px;
+            background-color: var(--text-primary);
+        }
+
+        .matrix-brackets::before {
+            top: 0;
+            left: 0;
+        }
+
+        .matrix-brackets::after {
+            bottom: 0;
+            right: 0;
+        }
+
+        .matrix-row {
+            display: flex;
+            gap: 25px;
+            font-size: 1.1rem;
+        }
+
+        .matrix-val {
+            width: 65px;
+            text-align: center;
+        }
+
+        .matrix-label-row {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 5px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Estado Estacionário */
+        .steady-state-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .steady-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .steady-state-val {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            font-family: var(--font-mono);
+        }
+
+        /* Janela de Código */
+        .code-window {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            background-color: #080809;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            width: 100%;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .code-header {
+            background-color: rgba(255, 255, 255, 0.02);
+            padding: 10px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .code-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .code-dot.red {
+            background-color: #FF5F56;
+        }
+
+        .code-dot.yellow {
+            background-color: #FFBD2E;
+        }
+
+        .code-dot.green {
+            background-color: #27C93F;
+        }
+
+        .code-lang {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .code-body {
+            padding: 18px;
+            line-height: 1.5;
+            overflow-x: auto;
+            color: #D4D4D8;
+        }
+
+        /* Cores de Sintaxe */
+        .c-keyword {
+            color: #FF2A4B;
+            font-weight: bold;
+        }
+
+        .c-string {
+            color: #E2B857;
+        }
+
+        .c-func {
+            color: #00E5FF;
+        }
+
+        .c-comment {
+            color: #6A737D;
+            font-style: italic;
+        }
+
+        .c-number {
+            color: #AE81FF;
+        }
+
+        /* Comparativo de Cards */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .verdict-box {
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 42, 75, 0.05) 0%, transparent 100%);
+            border: 1px solid rgba(255, 42, 75, 0.15);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 42, 75, 0.35);
+            transition: var(--transition-smooth);
+            font-family: var(--font-sans);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 42, 75, 0.55);
+            background-color: #ff4763;
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateY(-3px);
+        }
+
+        .scroll-down-hint {
+            margin-top: 40px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            animation: float-arrow 2s infinite ease-in-out;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes float-arrow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+        }
+
+        .scroll-down-hint svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--accent);
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVIDADE
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            section {
+                grid-template-columns: 1fr;
+                padding: 100px 40px 80px 40px;
+                gap: 40px;
+                min-height: auto;
+            }
+
+            .impacto-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de Progresso de Rolar da Landing Page -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Header fixo -->
+    <header>
+        <div class="logo">
+            <div class="logo-symbol">P</div>
+            <span>Probabilidade</span>
+        </div>
+        <div class="presentation-badge" id="sectionIndicator">Introdução</div>
+    </header>
+
+    <!-- Texto Vertical Fixo de Identidade Dinâmico -->
+    <div class="sidebar-text" id="sidebarText">CADEIAS DE MARKOV</div>
+
+    <!-- Conteúdo em Rolagem Vertical Contínua (Landing Page) -->
+    <main>
+
+        <!-- SEÇÃO 1: Capa -->
+        <section class="hero-section" id="capa" data-sidebar="CADEIAS DE MARKOV" data-indicator="Introdução">
+            <div class="glow-effect"></div>
+
+            <div class="reveal-element">
+                <span class="slide-number">01 / Capa</span>
+                <h1 class="slide-title" style="font-size: 4rem; margin-top: 10px;">TRABALHO DE <br><span
+                        style="color: var(--accent);">PROBABILIDADE</span></h1>
+                <p class="hero-subtitle">Demonstrações Práticas de Cadeias de Markov</p>
+
+                <div class="author-box">
+                    <div class="author-names">Acsa Silveira, Maria Clara Miguel, Sthefany Bueno</div>
+                    <div class="author-institution">Sistemas de Informação • CEFET-MG</div>
+                </div>
+            </div>
+
+            <div class="scroll-down-hint reveal-element reveal-delay-2" onclick="scrollToNextSection()">
+                <span>Rolar para Explorar</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: Engenharia de Dados -->
+        <section id="dados" data-sidebar="ENGENHARIA DE DADOS" data-indicator="Processamento">
+            <div class="glow-effect"></div>
+
+            <div class="content-col reveal-element">
+                <span class="slide-number">02 / Modelagem</span>
+                <h2 class="slide-title">Engenharia de Dados: <br><span>O Dataset Bruto</span>.</h2>
+                <p class="slide-description">
+                    Para validar a propriedade markoviana empírica, utilizamos o histórico de streaming real do Spotify
+                    obtido via Kaggle.
+                </p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-icon">✓</div>
+                        <div class="topic-text">
+                            <h4>Linha do Tempo Cronológica</h4>
+                            <p>Ordenamos todas as execuções temporalmente para mapear transições exatas de um estado
+                                $X_n$ para $X_{n+1}$.</p>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">✓</div>
+                        <div class="topic-text">
+                            <h4>Mapeamento de Estados Contíguos</h4>
+                            <p>Utilizamos a operação de shift no Pandas para criar pares ordenados de eventos
+                                adjacentes.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                        </div>
+                        <span class="code-lang">Python (Pandas)</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code><span class="c-comment"># Ajusta cronologia e mapeia transições</span>
+df[<span class="c-string">'ts'</span>] = pd.<span class="c-func">to_datetime</span>(df[<span class="c-string">'ts'</span>])
+df = df.<span class="c-func">sort_values</span>(by=<span class="c-string">'ts'</span>)
+
+<span class="c-comment"># Define o estado atual e o próximo estado</span>
+df[<span class="c-string">'estado_atual'</span>] = df[<span class="c-string">'acao'</span>]
+df[<span class="c-string">'proximo_estado'</span>] = df[<span class="c-string">'estado_atual'</span>].<span class="c-func">shift</span>(-<span class="c-number">1</span>)
+
+<span class="c-comment"># Remove a última linha nula decorrente do shift</span>
+df = df.<span class="c-func">dropna</span>(subset=[<span class="c-string">'proximo_estado'</span>])</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: Teoria do Tédio Residual -->
+        <section id="tedio" data-sidebar="TÉDIO RESIDUAL" data-indicator="Demonstração 1">
+            <div class="glow-effect"></div>
+
+            <div class="content-col reveal-element">
+                <span class="slide-number">03 / Teoria</span>
+                <h2 class="slide-title">A Teoria do <br><span>Tédio Residual</span>.</h2>
+                <p class="slide-description">
+                    Propomos a hipótese de que o ato de pular uma música deixa um "resíduo de insatisfação", tornando
+                    substancialmente mais provável que o usuário continue pulando as faixas subsequentes.
+                </p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-icon">E1</div>
+                        <div class="topic-text">
+                            <h4>Estado 1 (Ouviu)</h4>
+                            <p>O usuário escutou a faixa de forma satisfatória.</p>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">E2</div>
+                        <div class="topic-text">
+                            <h4>Estado 2 (Pulou)</h4>
+                            <p>O usuário deu "skip" (pulou) na música atual.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                        </div>
+                        <span class="code-lang">Python (Matriz)</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code><span class="c-comment"># Calcula frequências de transições de estado</span>
+freq = pd.<span class="c-func">crosstab</span>(
+    df[<span class="c-string">'estado_atual'</span>], 
+    df[<span class="c-string">'proximo_estado'</span>]
+)
+
+<span class="c-comment"># Normaliza as linhas para obter probabilidades</span>
+matriz_transicao = freq.<span class="c-func">div</span>(
+    freq.<span class="c-func">sum</span>(axis=<span class="c-number">1</span>), 
+    axis=<span class="c-number">0</span>
+)
+<span class="c-func">print</span>(matriz_transicao)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: Resultados da Demonstração 1 -->
+        <section id="resultados1" data-sidebar="RESULTADOS DEMO 1" data-indicator="Resultados 1">
+            <div class="glow-effect"></div>
+
+            <div class="content-col reveal-element">
+                <span class="slide-number">04 / Evidências</span>
+                <h2 class="slide-title">Cascatas de <span>Tédio Confirmadas</span>.</h2>
+                <p class="slide-description">
+                    Os dados empíricos validam nossa hipótese. Uma vez que o usuário pula uma música, a probabilidade de
+                    pular a próxima salta dramaticamente comparada ao comportamento padrão.
+                </p>
+                <div class="verdict-box">
+                    <h4 style="font-weight: 700; margin-bottom: 5px; color: var(--text-primary);">Conclusão Estatística
+                    </h4>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
+                        A probabilidade condicional de pular dado que o usuário acabou de efetuar um skip é de
+                        <strong>73.35%</strong>, comprovando o efeito de insatisfação acumulada.
+                    </p>
+                </div>
+            </div>
+
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="premium-card">
+                    <span class="card-label">Matriz de Transição Empírica (P)</span>
+                    <div class="matrix-label-row">
+                        <span>Ouviu (E1)</span>
+                        <span>Pulou (E2)</span>
+                    </div>
+                    <div class="matrix-container">
+                        <div class="matrix-brackets">
+                            <div class="matrix-row">
+                                <span class="matrix-val">0.9852</span>
+                                <span class="matrix-val" style="color: var(--accent);">0.0148</span>
+                            </div>
+                            <div class="matrix-row">
+                                <span class="matrix-val">0.2665</span>
+                                <span class="matrix-val" style="color: var(--accent); font-weight: 700;">0.7335</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card">
+                    <span class="card-label">Estado Estacionário Limite (π)</span>
+                    <div class="steady-state-list">
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary);">π_ouviu (Satisfação)</span>
+                            <span class="steady-state-val">94.75%</span>
+                        </div>
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary);">π_pulou (Fricção)</span>
+                            <span class="steady-state-val" style="color: var(--text-primary)">5.25%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: Demonstração 2 - O Impacto do Shuffle -->
+        <section id="shuffle" data-sidebar="O IMPACTO DO SHUFFLE" data-indicator="Demonstração 2">
+            <div class="glow-effect"></div>
+
+            <div class="content-col reveal-element">
+                <span class="slide-number">05 / UX & Algoritmos</span>
+                <h2 class="slide-title">O Impacto do <span>Modo Shuffle</span>.</h2>
+                <p class="slide-description">
+                    Analisamos o comportamento sob a ótica de UX. O Modo Linear respeita a coesão do álbum ou playlist,
+                    enquanto o Modo Shuffle injeta saltos de estilo e andamento definidos pelo algoritmo.
+                </p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-icon">A1</div>
+                        <div class="topic-text">
+                            <h4>Modo Linear</h4>
+                            <p>Transições naturais e cronológicas pré-definidas.</p>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">A2</div>
+                        <div class="topic-text">
+                            <h4>Modo Shuffle</h4>
+                            <p>Quebra de expectativa musical gerando flutuação no engajamento.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                        </div>
+                        <span class="code-lang">Python (Álgebra Linear)</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code><span class="c-comment"># Segrega o dataset pelo estado de Shuffle</span>
+df_linear = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-keyword">False</span>]
+df_shuffle = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-keyword">True</span>]
+
+<span class="c-comment"># Cálculo assintótico do estado estacionário</span>
+<span class="c-keyword">import</span> numpy <span class="c-keyword">as</span> np
+
+<span class="c-comment"># Eleva a matriz a uma potência alta (estabilização)</span>
+steady_linear = np.linalg.<span class="c-func">matrix_power</span>(P_linear, <span class="c-number">100</span>)[<span class="c-number">0</span>]
+steady_shuffle = np.linalg.<span class="c-func">matrix_power</span>(P_shuffle, <span class="c-number">100</span>)[<span class="c-number">0</span>]</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: Conclusão Comparativa -->
+        <section id="conclusao" data-sidebar="VEREDITO FINAL" data-indicator="Conclusão">
+            <div class="glow-effect"></div>
+
+            <div class="content-col reveal-element">
+                <span class="slide-number">06 / Síntese</span>
+                <h2 class="slide-title">Conclusão: <span>Linear vs. Shuffle</span>.</h2>
+                <p class="slide-description">
+                    A aleatoriedade algorítmica do Shuffle reduziu o engajamento estável do usuário em aproximadamente
+                    <strong>20 pontos percentuais</strong>.
+                </p>
+                <div class="verdict-box" style="margin-top: 0;">
+                    <h4 style="font-weight: 700; margin-bottom: 5px; color: var(--accent);">Veredito Técnico</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
+                        A estruturação de fluxo sequencial gera menor fricção para este perfil de usuário. A
+                        aleatoriedade sem curadoria de transição aumenta a rejeição imediata do conteúdo tocado.
+                    </p>
+                </div>
+            </div>
+
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="comparison-container">
+                    <div class="premium-card" style="border-top: 3px solid #20C997;">
+                        <span class="card-label" style="color: #20C997;">Modo Linear</span>
+                        <div style="font-size: 2rem; font-weight: 900; margin: 10px 0;">86.05%</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">
+                            Retenção Inicial</div>
+                        <div style="height: 1px; background-color: rgba(255,255,255,0.05); margin: 15px 0;"></div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #EEEEEE;">66.57%</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Estado
+                            Estacionário</div>
+                    </div>
+
+                    <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                        <span class="card-label">Modo Shuffle</span>
+                        <div style="font-size: 2rem; font-weight: 900; margin: 10px 0; color: var(--accent);">76.78%
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">
+                            Retenção Inicial</div>
+                        <div style="height: 1px; background-color: rgba(255,255,255,0.05); margin: 15px 0;"></div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #EEEEEE;">46.33%</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Estado
+                            Estacionário</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: Impacto em Sistemas de Informação -->
+        <section id="impacto" class="full-width-section" data-sidebar="SISTEMAS DE INFORMAÇÃO"
+            data-indicator="Impacto em S.I.">
+            <div class="glow-effect"></div>
+
+            <div class="reveal-element" style="width: 100%;">
+                <span class="slide-number">07 / Conectividade</span>
+                <h2 class="slide-title">Impacto em <span>Sistemas de Informação</span>.</h2>
+                <p class="slide-description" style="max-width: 800px;">
+                    Como a modelagem estocástica e a análise probabilística impactam diretamente o ecossistema de
+                    Tecnologia da Informação através de três pilares estruturais.
+                </p>
+            </div>
+
+            <div class="impacto-grid reveal-element reveal-delay-1">
+                <!-- Card 1 -->
+                <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                    <span class="card-label">Pilar 1</span>
+                    <h3 class="card-title"
+                        style="color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
+                        Engenharia de Recursos e Data Wrangling</h3>
+                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+                        Logs brutos (como o histórico do Spotify) são estruturados cronologicamente. A transformação desses logs em uma Cadeia de Markov exemplifica como pipelines de dados e engenharia de recursos (como a função <code>.shift()</code>) são fundamentais em SI para converter dados amorfos em inteligência aplicável.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                    <span class="card-label">Pilar 2</span>
+                    <h3 class="card-title"
+                        style="color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
+                        Otimização de Arquitetura de UX (User Experience)</h3>
+                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+                        Métricas de Produto aplicadas. Decisões algorítmicas (como Shuffle ligado/desligado) alteram diretamente as taxas de atrito (skips) e retenção. Sistemas modernos de SI utilizam esses modelos probabilísticos para desenhar interfaces dinâmicas que preveem o abandono da navegação.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                    <span class="card-label">Pilar 3</span>
+                    <h3 class="card-title"
+                        style="color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
+                        Sistemas de Recomendação e Regras de Negócio</h3>
+                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+                        Decisão orientada por dados. O cálculo de Estado Estacionário fornece insumos matemáticos para regras de negócio dinâmicas. Se o sistema detecta que o usuário entrou no "loop de tédio" (P22 = 73.35%), a recomendação intervém ajustando os pesos do algoritmo para quebrar o ciclo de rejeição.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 8: Agradecimento -->
+        <section id="agradecimento" class="hero-section" data-sidebar="AGRADECIMENTO" data-indicator="Fim">
+            <div class="glow-effect"></div>
+
+            <div class="reveal-element">
+                <span class="slide-number">08 / Fim</span>
+                <h1 class="slide-title" style="font-size: 4.5rem; margin-top: 10px;">Obrigada!</h1>
+                <p class="hero-subtitle" style="color: var(--accent);">Perguntas & Discussão</p>
+
+                <div class="author-box" style="margin-top: 20px;">
+                    <div class="author-names">Acsa Silveira, Maria Clara Miguel, Sthefany Bueno</div>
+                    <div class="author-institution">Sistemas de Informação • CEFET-MG</div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="margin-top: 30px;">
+                Voltar ao Início
+                <svg viewBox="0 0 24 24" style="transform: rotate(-90deg);"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+       LÓGICA DE PROGRAMAÇÃO DA LANDING PAGE
+       ========================================================================== -->
+    <script>
+        const progressBar = document.getElementById('progressBar');
+        const sectionIndicator = document.getElementById('sectionIndicator');
+        const sidebarText = document.getElementById('sidebarText');
+        const sections = document.querySelectorAll('section');
+
+        // 1. Atualização de Progresso de Rolagem (Scroll Progress)
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = `${scrolled}%`;
+        });
+
+        // 2. Intersection Observer para Revelação de Conteúdo e Atualização de Estado
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -20% 0px', // Aciona quando a seção ocupa a parte central da viewport
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Adiciona classe de animação de entrada
+                    entry.target.classList.add('revealed');
+
+                    // Atualiza texto vertical e indicator do topo
+                    const sidebar = entry.target.getAttribute('data-sidebar');
+                    const indicator = entry.target.getAttribute('data-indicator');
+
+                    if (sidebar) sidebarText.textContent = sidebar;
+                    if (indicator) sectionIndicator.textContent = indicator;
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // 3. Auxiliar de Rolagem para a Capa (botão rolar)
+        function scrollToNextSection() {
+            const nextSec = document.getElementById('dados');
+            if (nextSec) {
+                nextSec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+
+</html>
