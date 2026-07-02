@@ -669,6 +669,43 @@
             fill: var(--accent);
         }
 
+
+        /* ==========================================================================
+           7b. SEÇÃO DE IMPACTO — LARGURA TOTAL E GRID DE PILARES
+           ========================================================================== */
+        .full-width-section {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 50px !important;
+            padding: 120px 80px 100px 80px !important;
+        }
+
+        .full-width-section .slide-title {
+            font-size: 2.8rem;
+        }
+
+        .impacto-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            width: 100%;
+        }
+
+        .impacto-grid .premium-card {
+            padding: 28px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .impacto-grid .premium-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-title {
+            line-height: 1.3;
+        }
+
         /* ==========================================================================
            8. RESPONSIVIDADE
            ========================================================================== */
@@ -721,7 +758,7 @@
                 <span class="slide-number">01 / Capa</span>
                 <h1 class="slide-title" style="font-size: 4rem; margin-top: 10px;">TRABALHO DE <br><span
                         style="color: var(--accent);">PROBABILIDADE</span></h1>
-                <p class="hero-subtitle">Demonstrações Práticas de Cadeias de Markov</p>
+                <p class="hero-subtitle">Demonstrações de Cadeias de Markov</p>
 
                 <div class="author-box">
                     <div class="author-names">Acsa Silveira, Maria Clara Miguel, Sthefany Bueno</div>
@@ -737,32 +774,111 @@
             </div>
         </section>
 
-        <!-- SEÇÃO 2: Engenharia de Dados -->
-        <section id="dados" data-sidebar="ENGENHARIA DE DADOS" data-indicator="Processamento">
+        <!-- SEÇÃO 2: Estrutura do Dataset -->
+        <section id="dataset" data-sidebar="DATASET" data-indicator="Dataset">
             <div class="glow-effect"></div>
 
             <div class="content-col reveal-element">
-                <span class="slide-number">02 / Modelagem</span>
-                <h2 class="slide-title">Engenharia de Dados: <br><span>O Dataset Bruto</span>.</h2>
+                <span class="slide-number">02 / Dados</span>
+                <h2 class="slide-title">Estrutura Geral do <br><span>Dataset</span>.</h2>
                 <p class="slide-description">
-                    Para validar a propriedade markoviana empírica, utilizamos o histórico de streaming real do Spotify
-                    obtido via Kaggle.
+                    Histórico de sessões de streaming do <em>Spotify</em>. Cada linha representa o
+                    término da reprodução de uma faixa, com registros detalhados sobre músicas reproduzidas e
+                    comportamento do usuário.
                 </p>
                 <ul class="topic-list">
                     <li class="topic-item">
-                        <div class="topic-icon">✓</div>
+                        <div class="topic-icon">I</div>
                         <div class="topic-text">
-                            <h4>Linha do Tempo Cronológica</h4>
-                            <p>Ordenamos todas as execuções temporalmente para mapear transições exatas de um estado
-                                $X_n$ para $X_{n+1}$.</p>
+                            <h4>Informações da Faixa</h4>
+                            <p><code>spotify_track_uri</code> · <code>track_name</code> · <code>artist_name</code> ·
+                                <code>album_name</code></p>
                         </div>
                     </li>
                     <li class="topic-item">
-                        <div class="topic-icon">✓</div>
+                        <div class="topic-icon">P</div>
                         <div class="topic-text">
-                            <h4>Mapeamento de Estados Contíguos</h4>
-                            <p>Utilizamos a operação de shift no Pandas para criar pares ordenados de eventos
-                                adjacentes.</p>
+                            <h4>Detalhes do Playback</h4>
+                            <p><code>ts</code> (timestamp) · <code>platform</code> · <code>ms_played</code></p>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">C</div>
+                        <div class="topic-text">
+                            <h4>Comportamento do Usuário</h4>
+                            <p><code>reason_start</code> · <code>reason_end</code> · <code>shuffle</code> ·
+                                <code>skipped</code></p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="premium-card">
+                    <span class="card-label">Variáveis Chave para Modelagem</span>
+                    <div class="steady-state-list">
+                        <div class="steady-row">
+                            <span
+                                style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.9rem;">skipped</span>
+                            <span style="color: var(--text-primary); font-size: 0.85rem;">TRUE / FALSE — usada na Demo
+                                1</span>
+                        </div>
+                        <div class="steady-row">
+                            <span
+                                style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.9rem;">reason_end</span>
+                            <span style="color: var(--text-primary); font-size: 0.85rem;">motivo do fim — usada na Demo
+                                2</span>
+                        </div>
+                        <div class="steady-row">
+                            <span
+                                style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.9rem;">shuffle</span>
+                            <span style="color: var(--text-primary); font-size: 0.85rem;">TRUE / FALSE — separa as
+                                matrizes</span>
+                        </div>
+                        <div class="steady-row">
+                            <span
+                                style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.9rem;">ts</span>
+                            <span style="color: var(--text-primary); font-size: 0.85rem;">timestamp — garante a
+                                cronologia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: Pré-processamento -->
+        <section id="preproc" data-sidebar="PRÉ-PROCESSAMENTO" data-indicator="Pré-processamento">
+            <div class="glow-effect"></div>
+
+            <div class="content-col reveal-element">
+                <span class="slide-number">03 / Engenharia de Dados</span>
+                <h2 class="slide-title">Limpeza e <br><span>Pré-processamento</span>.</h2>
+                <p class="slide-description">
+                    Antes de aplicar Markov, garantimos que os dados estão em <strong>ordem temporal</strong>.
+                    A teoria exige que o próximo estado dependa apenas do estado atual — e não da história.
+                </p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-icon">1</div>
+                        <div class="topic-text">
+                            <h4>Passo 1 — Ambiente</h4>
+                            <p>Importação de <code>pandas</code> e <code>numpy</code>.</p>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">2</div>
+                        <div class="topic-text">
+                            <h4>Passo 2 — Carregamento</h4>
+                            <p>Leitura do arquivo <code>dados/spotify_history.csv</code> via <code>pd.read_csv()</code>.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">3</div>
+                        <div class="topic-text">
+                            <h4>Passo 3 — Limpeza</h4>
+                            <p>Converter <code>ts</code> para <code>datetime64</code> e ordenar cronologicamente com
+                                <code>sort_values()</code>.</p>
                         </div>
                     </li>
                 </ul>
@@ -776,113 +892,175 @@
                             <div class="code-dot yellow"></div>
                             <div class="code-dot green"></div>
                         </div>
-                        <span class="code-lang">Python (Pandas)</span>
+                        <span class="code-lang">Python — script.ipynb</span>
                     </div>
                     <div class="code-body">
-                        <pre><code><span class="c-comment"># Ajusta cronologia e mapeia transições</span>
+                        <pre><code><span class="c-comment"># Passo 1: Importações</span>
+<span class="c-keyword">import</span> pandas <span class="c-keyword">as</span> pd
+<span class="c-keyword">import</span> numpy <span class="c-keyword">as</span> np
+
+<span class="c-comment"># Passo 2: Carregamento do Dataset</span>
+df = pd.<span class="c-func">read_csv</span>(<span class="c-string">'dados/spotify_history.csv'</span>)
+
+<span class="c-comment"># Passo 3: Limpeza — ordenação cronológica</span>
 df[<span class="c-string">'ts'</span>] = pd.<span class="c-func">to_datetime</span>(df[<span class="c-string">'ts'</span>])
-df = df.<span class="c-func">sort_values</span>(by=<span class="c-string">'ts'</span>)
-
-<span class="c-comment"># Define o estado atual e o próximo estado</span>
-df[<span class="c-string">'estado_atual'</span>] = df[<span class="c-string">'acao'</span>]
-df[<span class="c-string">'proximo_estado'</span>] = df[<span class="c-string">'estado_atual'</span>].<span class="c-func">shift</span>(-<span class="c-number">1</span>)
-
-<span class="c-comment"># Remove a última linha nula decorrente do shift</span>
-df = df.<span class="c-func">dropna</span>(subset=[<span class="c-string">'proximo_estado'</span>])</code></pre>
+df = df.<span class="c-func">sort_values</span>(by=<span class="c-string">'ts'</span>).<span class="c-func">reset_index</span>(drop=<span class="c-keyword">True</span>)</code></pre>
+                    </div>
+                </div>
+                <div class="premium-card">
+                    <span class="card-label">Resultado (antes → depois)</span>
+                    <div
+                        style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.8;">
+                        <div style="margin-bottom:8px;">
+                            <span style="color: var(--accent);">ts (antes):</span> object / texto<br>
+                            <span style="color: #20C997;">ts (depois):</span> datetime64[ns]
+                        </div>
+                        <div>
+                            <span style="color: var(--text-primary); font-weight:700;">Primeira entrada:</span><br>
+                            2013-07-08 02:44:34 → Say It, Just Say It<br>
+                            <em>The Mowgli's</em>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇÃO 3: Teoria do Tédio Residual -->
-        <section id="tedio" data-sidebar="TÉDIO RESIDUAL" data-indicator="Demonstração 1">
+        <!-- SEÇÃO 4: Demo 1 — Hipótese do Tédio Residual -->
+        <section id="demo1" data-sidebar="DEMONSTRAÇÃO 1" data-indicator="Demonstração 1">
             <div class="glow-effect"></div>
 
             <div class="content-col reveal-element">
-                <span class="slide-number">03 / Teoria</span>
-                <h2 class="slide-title">A Teoria do <br><span>Tédio Residual</span>.</h2>
+                <span class="slide-number">04 / Demo 1 — Teoria</span>
+                <h2 class="slide-title">Modelagem do Tédio<br><span>Análise de Skips</span>.</h2>
                 <p class="slide-description">
-                    Propomos a hipótese de que o ato de pular uma música deixa um "resíduo de insatisfação", tornando
-                    substancialmente mais provável que o usuário continue pulando as faixas subsequentes.
+                    Investigamos se o ato de pular uma música gera um <strong>"tédio residual"</strong>, aumentando a
+                    probabilidade de o usuário pular a próxima faixa.
                 </p>
                 <ul class="topic-list">
                     <li class="topic-item">
                         <div class="topic-icon">E1</div>
                         <div class="topic-text">
-                            <h4>Estado 1 (Ouviu)</h4>
-                            <p>O usuário escutou a faixa de forma satisfatória.</p>
+                            <h4>Ouviu</h4>
+                            <p>Música reproduzida até o final — <code>skipped == False</code>.</p>
                         </div>
                     </li>
                     <li class="topic-item">
                         <div class="topic-icon">E2</div>
                         <div class="topic-text">
-                            <h4>Estado 2 (Pulou)</h4>
-                            <p>O usuário deu "skip" (pulou) na música atual.</p>
+                            <h4>Pulou</h4>
+                            <p>Usuário pulou manualmente a faixa — <code>skipped == True</code>.</p>
                         </div>
                     </li>
                 </ul>
-            </div>
-
-            <div class="visual-col reveal-element reveal-delay-1">
-                <div class="code-window">
-                    <div class="code-header">
-                        <div class="code-dots">
-                            <div class="code-dot red"></div>
-                            <div class="code-dot yellow"></div>
-                            <div class="code-dot green"></div>
-                        </div>
-                        <span class="code-lang">Python (Matriz)</span>
-                    </div>
-                    <div class="code-body">
-                        <pre><code><span class="c-comment"># Calcula frequências de transições de estado</span>
-freq = pd.<span class="c-func">crosstab</span>(
-    df[<span class="c-string">'estado_atual'</span>], 
-    df[<span class="c-string">'proximo_estado'</span>]
-)
-
-<span class="c-comment"># Normaliza as linhas para obter probabilidades</span>
-matriz_transicao = freq.<span class="c-func">div</span>(
-    freq.<span class="c-func">sum</span>(axis=<span class="c-number">1</span>), 
-    axis=<span class="c-number">0</span>
-)
-<span class="c-func">print</span>(matriz_transicao)</code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 4: Resultados da Demonstração 1 -->
-        <section id="resultados1" data-sidebar="RESULTADOS DEMO 1" data-indicator="Resultados 1">
-            <div class="glow-effect"></div>
-
-            <div class="content-col reveal-element">
-                <span class="slide-number">04 / Evidências</span>
-                <h2 class="slide-title">Cascatas de <span>Tédio Confirmadas</span>.</h2>
-                <p class="slide-description">
-                    Os dados empíricos validam nossa hipótese. Uma vez que o usuário pula uma música, a probabilidade de
-                    pular a próxima salta dramaticamente comparada ao comportamento padrão.
-                </p>
-                <div class="verdict-box">
-                    <h4 style="font-weight: 700; margin-bottom: 5px; color: var(--text-primary);">Conclusão Estatística
-                    </h4>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
-                        A probabilidade condicional de pular dado que o usuário acabou de efetuar um skip é de
-                        <strong>73.35%</strong>, comprovando o efeito de insatisfação acumulada.
+                <div class="verdict-box" style="margin-top: 20px;">
+                    <h4 style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Perguntas que queremos
+                        responder</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+                        • Se o usuário acabou de pular, qual a chance de pular a próxima?<br>
+                        • Se ele está engajado, qual a chance de quebrar o ciclo?<br>
+                        • No longo prazo, qual % de músicas ele vai rejeitar?
                     </p>
                 </div>
             </div>
 
             <div class="visual-col reveal-element reveal-delay-1">
                 <div class="premium-card">
-                    <span class="card-label">Matriz de Transição Empírica (P)</span>
-                    <div class="matrix-label-row">
-                        <span>Ouviu (E1)</span>
-                        <span>Pulou (E2)</span>
+                    <span class="card-label">4 Percursos de Transição</span>
+                    <div class="steady-state-list">
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">P₁₁ Ouviu → Ouviu</span>
+                            <span style="color: #20C997; font-size: 0.85rem; font-weight: 700;">Retenção</span>
+                        </div>
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">P₁₂ Ouviu → Pulou</span>
+                            <span style="color: var(--accent); font-size: 0.85rem; font-weight: 700;">Quebra</span>
+                        </div>
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">P₂₁ Pulou → Ouviu</span>
+                            <span style="color: #20C997; font-size: 0.85rem; font-weight: 700;">Recuperação</span>
+                        </div>
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">P₂₂ Pulou → Pulou</span>
+                            <span style="color: var(--accent); font-size: 0.85rem; font-weight: 700;">Loop de
+                                Tédio</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                        </div>
+                        <span class="code-lang">Python — Mapeamento de Estados</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code><span class="c-comment"># Mapeando estado de skip atual</span>
+df[<span class="c-string">'estado_skip_atual'</span>] = df[<span class="c-string">'skipped'</span>].<span class="c-func">map</span>(
+    {<span class="c-keyword">True</span>: <span class="c-string">'Pulou'</span>, <span class="c-keyword">False</span>: <span class="c-string">'Ouviu'</span>}
+)
+<span class="c-comment"># Buscando o próximo estado com shift(-1)</span>
+df[<span class="c-string">'estado_skip_proximo'</span>] = df[<span class="c-string">'estado_skip_atual'</span>].<span class="c-func">shift</span>(-<span class="c-number">1</span>)
+df_skip = df.<span class="c-func">dropna</span>(subset=[<span class="c-string">'estado_skip_proximo'</span>])</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: Demo 1 - Matriz de Transição -->
+        <section id="matriz1" data-sidebar="MATRIZ DE TRANSIÇÃO" data-indicator="Matriz Demo 1">
+            <div class="glow-effect"></div>
+            <div class="content-col reveal-element">
+                <span class="slide-number">05 / Demo 1 — Matriz</span>
+                <h2 class="slide-title">Cálculo da Matriz<br><span>de Transição</span>.</h2>
+                <p class="slide-description">Varremos o dataset cronologicamente, contamos a frequência absoluta de cada um dos 4 percursos e normalizamos por linha para obter probabilidades.</p>
+                <div class="premium-card" style="margin-top: 10px;">
+                    <span class="card-label">Tabela de Contagens Absolutas</span>
+                    <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary);">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 700; color: var(--text-primary);">
+                            <span></span><span>→ Ouviu</span><span>→ Pulou</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03);">
+                            <span style="color: #20C997; font-weight:700;">Ouviu</span><span>139.893</span><span style="color:var(--accent);">2.098</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 8px 0;">
+                            <span style="color: var(--accent); font-weight:700;">Pulou</span><span>2.097</span><span style="color:var(--accent);">5.771</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-window" style="margin-top: 20px;">
+                    <div class="code-header">
+                        <div class="code-dots"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div></div>
+                        <span class="code-lang">Python — NumPy</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code><span class="c-comment"># Tabela de contingência com Pandas</span>
+matriz_contagem = pd.<span class="c-func">crosstab</span>(
+    df_skip[<span class="c-string">'estado_skip_atual'</span>],
+    df_skip[<span class="c-string">'estado_skip_proximo'</span>]
+)
+P_skip = matriz_contagem.<span class="c-func">div</span>(
+    matriz_contagem.<span class="c-func">sum</span>(axis=<span class="c-number">1</span>), axis=<span class="c-number">0</span>
+).<span class="c-func">to_numpy</span>()</code></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="premium-card">
+                    <span class="card-label">Matriz de Transição P (via NumPy)</span>
+                    <div class="matrix-label-row" style="padding: 0 12px; margin-top: 15px;">
+                        <span style="width:65px; text-align:center;">[Ouviu]</span>
+                        <span style="width:65px; text-align:center;">[Pulou]</span>
                     </div>
                     <div class="matrix-container">
+                        <div style="display:flex; flex-direction:column; gap:6px; margin-right:12px; font-family:var(--font-mono); color: var(--text-secondary); font-size:0.85rem;">
+                            <span style="line-height: 2.2rem;">[Ouviu]</span>
+                            <span style="line-height: 2.2rem;">[Pulou]</span>
+                        </div>
                         <div class="matrix-brackets">
                             <div class="matrix-row">
-                                <span class="matrix-val">0.9852</span>
+                                <span class="matrix-val" style="color: #20C997;">0.9852</span>
                                 <span class="matrix-val" style="color: var(--accent);">0.0148</span>
                             </div>
                             <div class="matrix-row">
@@ -891,192 +1069,368 @@ matriz_transicao = freq.<span class="c-func">div</span>(
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="premium-card">
-                    <span class="card-label">Estado Estacionário Limite (π)</span>
-                    <div class="steady-state-list">
-                        <div class="steady-row">
-                            <span style="color: var(--text-secondary);">π_ouviu (Satisfação)</span>
-                            <span class="steady-state-val">94.75%</span>
+                    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+                        <div style="padding: 10px 14px; background: rgba(32,201,151,0.05); border: 1px solid rgba(32,201,151,0.15); border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+                            <strong style="color:#20C997;">P₁₁ = 98.52%</strong> — Retenção: ouviu → ouviu
                         </div>
-                        <div class="steady-row">
-                            <span style="color: var(--text-secondary);">π_pulou (Fricção)</span>
-                            <span class="steady-state-val" style="color: var(--text-primary)">5.25%</span>
+                        <div style="padding: 10px 14px; background: rgba(255,42,75,0.05); border: 1px solid rgba(255,42,75,0.15); border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+                            <strong style="color:var(--accent);">P₁₂ = 1.48%</strong> — Quebra de engajamento
+                        </div>
+                        <div style="padding: 10px 14px; background: rgba(255,42,75,0.05); border: 1px solid rgba(255,42,75,0.15); border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+                            <strong style="color:var(--accent);">P₂₂ = 73.35%</strong> — Loop do tédio
+                        </div>
+                        <div style="padding: 10px 14px; background: rgba(32,201,151,0.05); border: 1px solid rgba(32,201,151,0.15); border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+                            <strong style="color:#20C997;">P₂₁ = 26.65%</strong> — Recuperação da atenção
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇÃO 5: Demonstração 2 - O Impacto do Shuffle -->
-        <section id="shuffle" data-sidebar="O IMPACTO DO SHUFFLE" data-indicator="Demonstração 2">
+        <!-- SEÇÃO 6: Demo 1 - Inferências de Longo Prazo -->
+        <section id="inferencias1" data-sidebar="INFERÊNCIAS DEMO 1" data-indicator="Inferências 1">
             <div class="glow-effect"></div>
-
             <div class="content-col reveal-element">
-                <span class="slide-number">05 / UX & Algoritmos</span>
-                <h2 class="slide-title">O Impacto do <span>Modo Shuffle</span>.</h2>
-                <p class="slide-description">
-                    Analisamos o comportamento sob a ótica de UX. O Modo Linear respeita a coesão do álbum ou playlist,
-                    enquanto o Modo Shuffle injeta saltos de estilo e andamento definidos pelo algoritmo.
-                </p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-icon">A1</div>
-                        <div class="topic-text">
-                            <h4>Modo Linear</h4>
-                            <p>Transições naturais e cronológicas pré-definidas.</p>
-                        </div>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-icon">A2</div>
-                        <div class="topic-text">
-                            <h4>Modo Shuffle</h4>
-                            <p>Quebra de expectativa musical gerando flutuação no engajamento.</p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="visual-col reveal-element reveal-delay-1">
+                <span class="slide-number">06 / Demo 1 — Inferências</span>
+                <h2 class="slide-title">Análise de<br><span>Longo Prazo</span>.</h2>
+                <p class="slide-description">Usando álgebra matricial do NumPy, projetamos cenários futuros com potências da matriz (P^n) e calculamos o estado estacionário π onde <em>π·P = π</em>.</p>
                 <div class="code-window">
                     <div class="code-header">
-                        <div class="code-dots">
-                            <div class="code-dot red"></div>
-                            <div class="code-dot yellow"></div>
-                            <div class="code-dot green"></div>
-                        </div>
-                        <span class="code-lang">Python (Álgebra Linear)</span>
+                        <div class="code-dots"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div></div>
+                        <span class="code-lang">Python — Álgebra Matricial</span>
                     </div>
                     <div class="code-body">
-                        <pre><code><span class="c-comment"># Segrega o dataset pelo estado de Shuffle</span>
-df_linear = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-keyword">False</span>]
-df_shuffle = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-keyword">True</span>]
+                        <pre><code><span class="c-comment"># Previsão para daqui a 3 músicas (P³)</span>
+P_3 = np.linalg.<span class="c-func">matrix_power</span>(P_skip, <span class="c-number">3</span>)
 
-<span class="c-comment"># Cálculo assintótico do estado estacionário</span>
-<span class="c-keyword">import</span> numpy <span class="c-keyword">as</span> np
-
-<span class="c-comment"># Eleva a matriz a uma potência alta (estabilização)</span>
-steady_linear = np.linalg.<span class="c-func">matrix_power</span>(P_linear, <span class="c-number">100</span>)[<span class="c-number">0</span>]
-steady_shuffle = np.linalg.<span class="c-func">matrix_power</span>(P_shuffle, <span class="c-number">100</span>)[<span class="c-number">0</span>]</code></pre>
+<span class="c-comment"># Estado estacionário: elevar a P^50</span>
+P_est = np.linalg.<span class="c-func">matrix_power</span>(P_skip, <span class="c-number">50</span>)
+pi_ouviu = P_est[<span class="c-number">0</span>, <span class="c-number">0</span>]
+pi_pulou = P_est[<span class="c-number">0</span>, <span class="c-number">1</span>]</code></pre>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- SEÇÃO 6: Conclusão Comparativa -->
-        <section id="conclusao" data-sidebar="VEREDITO FINAL" data-indicator="Conclusão">
-            <div class="glow-effect"></div>
-
-            <div class="content-col reveal-element">
-                <span class="slide-number">06 / Síntese</span>
-                <h2 class="slide-title">Conclusão: <span>Linear vs. Shuffle</span>.</h2>
-                <p class="slide-description">
-                    A aleatoriedade algorítmica do Shuffle reduziu o engajamento estável do usuário em aproximadamente
-                    <strong>20 pontos percentuais</strong>.
-                </p>
-                <div class="verdict-box" style="margin-top: 0;">
-                    <h4 style="font-weight: 700; margin-bottom: 5px; color: var(--accent);">Veredito Técnico</h4>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
-                        A estruturação de fluxo sequencial gera menor fricção para este perfil de usuário. A
-                        aleatoriedade sem curadoria de transição aumenta a rejeição imediata do conteúdo tocado.
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="premium-card">
+                    <span class="card-label">Previsão de Curto Prazo (P³)</span>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">Daqui a 3 músicas na mesma sessão:</p>
+                    <div class="steady-state-list">
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Se pulou → chance de pular a 3ª</span>
+                            <span class="steady-state-val" style="color: var(--accent);">40.43%</span>
+                        </div>
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Se ouviu → continua engajado na 3ª</span>
+                            <span class="steady-state-val" style="color: #20C997;">96.70%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="premium-card">
+                    <span class="card-label">Estado Estacionário (P⁵⁰) — Equilíbrio</span>
+                    <div class="steady-state-list">
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary);">π₁ — Probabilidade Limite de OUVIR</span>
+                            <span class="steady-state-val" style="color: #20C997;">94.75%</span>
+                        </div>
+                        <div class="steady-row">
+                            <span style="color: var(--text-secondary);">π₂ — Probabilidade Limite de PULAR</span>
+                            <span class="steady-state-val">5.25%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="verdict-box" style="width: 100%;">
+                    <h4 style="font-weight: 700; margin-bottom: 5px; color: var(--accent);">Conclusão</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                        Hipótese do tédio residual <strong style="color: #20C997;">CONFIRMADA</strong>. Pular após skip (<strong>73.35%</strong>) é ~50× mais provável do que vindo de satisfação (<strong>1.48%</strong>). O algoritmo retém este usuário em <strong>94.75%</strong> das músicas.
                     </p>
                 </div>
             </div>
+        </section>
 
+        <!-- SEÇÃO 7: Demo 1 - Análise de Resultados -->
+        <section id="analise1" data-sidebar="ANÁLISE DEMO 1" data-indicator="Análise 1">
+            <div class="glow-effect"></div>
+            <div class="content-col reveal-element">
+                <span class="slide-number">07 / Demo 1 — Resultados</span>
+                <h2 class="slide-title">Cascatas de<br><span>Tédio Confirmadas</span>.</h2>
+                <p class="slide-description">Os dados empíricos revelam quatro comportamentos-chave derivados da matriz de transição observada.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-icon" style="width:32px; height:32px; font-size:0.7rem;">P₁₁</div>
+                        <div class="topic-text"><h4>Retenção (98.52%)</h4><p>Quando engajado, a chance de continuar ouvindo a próxima faixa completa é massiva.</p></div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon" style="width:32px; height:32px; font-size:0.7rem;">P₁₂</div>
+                        <div class="topic-text"><h4>Atrito Inicial (1.48%)</h4><p>A probabilidade de quebrar o ciclo de engajamento vindo de satisfação é baixíssima.</p></div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon" style="width:32px; height:32px; font-size:0.7rem;">P₂₂</div>
+                        <div class="topic-text"><h4>Loop do Tédio (73.35%)</h4><p>Após um skip, a chance de pular a próxima salta de 1.48% para 73.35%.</p></div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon" style="width:32px; height:32px; font-size:0.7rem;">P₂₁</div>
+                        <div class="topic-text"><h4>Recuperação (26.65%)</h4><p>Dentro do desinteresse, o algoritmo tem apenas 26.65% de chance de reverter imediatamente.</p></div>
+                    </li>
+                </ul>
+            </div>
             <div class="visual-col reveal-element reveal-delay-1">
-                <div class="comparison-container">
-                    <div class="premium-card" style="border-top: 3px solid #20C997;">
-                        <span class="card-label" style="color: #20C997;">Modo Linear</span>
-                        <div style="font-size: 2rem; font-weight: 900; margin: 10px 0;">86.05%</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">
-                            Retenção Inicial</div>
-                        <div style="height: 1px; background-color: rgba(255,255,255,0.05); margin: 15px 0;"></div>
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #EEEEEE;">66.57%</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Estado
-                            Estacionário</div>
-                    </div>
-
-                    <div class="premium-card" style="border-top: 3px solid var(--accent);">
-                        <span class="card-label">Modo Shuffle</span>
-                        <div style="font-size: 2rem; font-weight: 900; margin: 10px 0; color: var(--accent);">76.78%
+                <div class="premium-card">
+                    <span class="card-label">Em resumo</span>
+                    <p style="font-size:0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;">
+                        O comportamento de pular <strong>não é um evento isolado</strong>. A probabilidade de rejeitar uma música é quase <strong style="color:var(--accent);">50 vezes maior</strong> se o passo anterior tiver sido um Skip.
+                    </p>
+                    <div style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
+                        <div style="text-align:center; padding: 20px; background: rgba(32,201,151,0.05); border: 1px solid rgba(32,201,151,0.2); border-radius: 12px; flex: 1; min-width: 120px;">
+                            <div style="font-size: 2rem; font-weight: 900; color: #20C997; font-family: var(--font-mono);">1.48%</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; margin-top: 4px;">Pular após ouvir</div>
                         </div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">
-                            Retenção Inicial</div>
-                        <div style="height: 1px; background-color: rgba(255,255,255,0.05); margin: 15px 0;"></div>
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #EEEEEE;">46.33%</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Estado
-                            Estacionário</div>
+                        <div style="font-size: 1.5rem; color: var(--text-secondary); font-weight: 300;">vs</div>
+                        <div style="text-align:center; padding: 20px; background: rgba(255,42,75,0.05); border: 1px solid rgba(255,42,75,0.2); border-radius: 12px; flex: 1; min-width: 120px;">
+                            <div style="font-size: 2rem; font-weight: 900; color: var(--accent); font-family: var(--font-mono);">73.35%</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; margin-top: 4px;">Pular após pular</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="verdict-box" style="width: 100%;">
+                    <h4 style="font-weight: 700; margin-bottom: 5px; color: var(--text-primary);">Efeito Cascata do Tédio</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                        Ouvindo: permanece engajado na 3ª música com <strong>96.70%</strong> de certeza.<br>
+                        Após skip: o efeito residual persiste por várias faixas — o sistema leva tempo para estabilizar a atenção.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 8: Demo 2 - Hipótese Shuffle vs Linear -->
+        <section id="demo2" data-sidebar="DEMONSTRAÇÃO 2" data-indicator="Demonstração 2">
+            <div class="glow-effect"></div>
+            <div class="content-col reveal-element">
+                <span class="slide-number">08 / Demo 2 — Teoria</span>
+                <h2 class="slide-title">O Impacto do<br><span>Modo Shuffle</span>.</h2>
+                <p class="slide-description">O modo <strong>Linear</strong> mantém engajamento previsível. O modo <strong>Shuffle</strong> introduz o elemento surpresa — pode aumentar ou gerar dispersão conforme a "vibe" do usuário.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-icon">E1</div>
+                        <div class="topic-text"><h4>Engajado</h4><p>Música terminou naturalmente (<code>trackdone</code> / <code>natural</code>).</p></div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">E2</div>
+                        <div class="topic-text"><h4>Disperso</h4><p>Música interrompida pelo usuário (<code>user skip</code>, <code>interruption</code>, etc.).</p></div>
+                    </li>
+                </ul>
+                <div class="verdict-box" style="margin-top: 20px;">
+                    <h4 style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Estratégia: 2 Matrizes Independentes</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+                        <strong>P_linear</strong> — calculada onde <code>shuffle == False</code><br>
+                        <strong>P_shuffle</strong> — calculada onde <code>shuffle == True</code><br>
+                        O modo com maior <em>π_engajado</em> é o mais eficiente de retenção.
+                    </p>
+                </div>
+            </div>
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div></div>
+                        <span class="code-lang">Python — Mapeamento &amp; Separação</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code><span class="c-comment"># Mapeia reason_end → engajamento</span>
+<span class="c-keyword">def</span> <span class="c-func">mapear_engajamento</span>(motivo):
+    m = <span class="c-func">str</span>(motivo).<span class="c-func">lower</span>().<span class="c-func">strip</span>()
+    <span class="c-keyword">if</span> <span class="c-string">'done'</span> <span class="c-keyword">in</span> m <span class="c-keyword">or</span> <span class="c-string">'natural'</span> <span class="c-keyword">in</span> m:
+        <span class="c-keyword">return</span> <span class="c-string">'Engajado'</span>
+    <span class="c-keyword">return</span> <span class="c-string">'Disperso'</span>
+
+df[<span class="c-string">'estado_engajamento_atual'</span>] = df[<span class="c-string">'reason_end'</span>].<span class="c-func">apply</span>(mapear_engajamento)
+df[<span class="c-string">'estado_engajamento_proximo'</span>] = df[<span class="c-string">'estado_engajamento_atual'</span>].<span class="c-func">shift</span>(-<span class="c-number">1</span>)
+
+df_linear = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-keyword">False</span>].<span class="c-func">dropna</span>(subset=[<span class="c-string">'estado_engajamento_proximo'</span>])
+df_shuffle = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-keyword">True</span>].<span class="c-func">dropna</span>(subset=[<span class="c-string">'estado_engajamento_proximo'</span>])</code></pre>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇÃO 7: Impacto em Sistemas de Informação -->
-        <section id="impacto" class="full-width-section" data-sidebar="SISTEMAS DE INFORMAÇÃO"
-            data-indicator="Impacto em S.I.">
+        <!-- SEÇÃO 9: Demo 2 - Matrizes Comparativas -->
+        <section id="matrizes2" data-sidebar="MATRIZES LINEAR × SHUFFLE" data-indicator="Matrizes Demo 2">
+            <div class="glow-effect"></div>
+            <div class="content-col reveal-element">
+                <span class="slide-number">09 / Demo 2 — Matrizes</span>
+                <h2 class="slide-title">Duas Matrizes,<br><span>Duas Realidades</span>.</h2>
+                <p class="slide-description">Dois universos paralelos no mesmo aplicativo. Ao comparar as matrizes de transição, extraímos observações críticas sobre retenção e dispersão.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-icon" style="background:rgba(32,201,151,0.1); border-color:rgba(32,201,151,0.3); color:#20C997;">L</div>
+                        <div class="topic-text"><h4>Retenção inicial no Linear: 86.05%</h4><p>Quando engajado no modo linear, 86.05% de chance de continuar engajado.</p></div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">S</div>
+                        <div class="topic-text"><h4>Retenção inicial no Shuffle: 76.78%</h4><p>A quebra da ordem sequencial introduz maior risco de dispersão imediata.</p></div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-icon">⚠</div>
+                        <div class="topic-text"><h4>Loop de dispersão maior no Shuffle</h4><p>Disperso no Shuffle → 79.95% de dispersão na próxima (vs 72.22% no Linear).</p></div>
+                    </li>
+                </ul>
+            </div>
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="comparison-container">
+                    <div class="premium-card" style="border-top: 3px solid #20C997;">
+                        <span class="card-label" style="color: #20C997;">P_linear (Shuffle OFF)</span>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary); margin: 8px 0 4px; font-weight: 700;">Contagens absolutas:</div>
+                        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 12px;">
+                            Eng→Eng: 22.276 &nbsp; Eng→Dis: 3.611<br>
+                            Dis→Eng: 3.442 &nbsp; Dis→Dis: 8.948
+                        </div>
+                        <div class="matrix-label-row"><span>[Eng]</span><span>[Dis]</span></div>
+                        <div class="matrix-container">
+                            <div class="matrix-brackets">
+                                <div class="matrix-row">
+                                    <span class="matrix-val" style="color:#20C997;">0.8605</span>
+                                    <span class="matrix-val" style="color:var(--accent);">0.1395</span>
+                                </div>
+                                <div class="matrix-row">
+                                    <span class="matrix-val">0.2778</span>
+                                    <span class="matrix-val" style="color:var(--accent);">0.7222</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                        <span class="card-label">P_shuffle (Shuffle ON)</span>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary); margin: 8px 0 4px; font-weight: 700;">Contagens absolutas:</div>
+                        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 12px;">
+                            Eng→Eng: 39.391 &nbsp; Eng→Dis: 11.916<br>
+                            Dis→Eng: 12.085 &nbsp; Dis→Dis: 48.190
+                        </div>
+                        <div class="matrix-label-row"><span>[Eng]</span><span>[Dis]</span></div>
+                        <div class="matrix-container">
+                            <div class="matrix-brackets">
+                                <div class="matrix-row">
+                                    <span class="matrix-val" style="color:#20C997;">0.7678</span>
+                                    <span class="matrix-val" style="color:var(--accent);">0.2322</span>
+                                </div>
+                                <div class="matrix-row">
+                                    <span class="matrix-val">0.2005</span>
+                                    <span class="matrix-val" style="color:var(--accent); font-weight:700;">0.7995</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 10: Demo 2 - Conclusão Comparativa -->
+        <section id="conclusao" data-sidebar="VEREDITO FINAL" data-indicator="Conclusão">
+            <div class="glow-effect"></div>
+            <div class="content-col reveal-element">
+                <span class="slide-number">10 / Demo 2 — Conclusão</span>
+                <h2 class="slide-title">Conclusão:<br><span>Linear vs. Shuffle</span>.</h2>
+                <p class="slide-description">Ao elevar ambas as matrizes a P⁵⁰ (<code>np.linalg.matrix_power</code>), determinamos o comportamento limite de cada modo de reprodução.</p>
+                <div class="verdict-box" style="margin-top: 0;">
+                    <h4 style="font-weight: 700; margin-bottom: 8px; color: var(--accent);">Veredito de Produto e UX</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+                        O modo <strong>Linear é mais eficiente</strong> — diferença de mais de <strong>20 pontos percentuais</strong>. O Shuffle aumentou a taxa de atrito de <strong>13.95% → 23.22%</strong>.<br><br>
+                        Se o objetivo for retenção passiva, o sistema deve priorizar estruturas lineares em vez de forçar a aleatoriedade.
+                    </p>
+                </div>
+            </div>
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="comparison-container">
+                    <div class="premium-card" style="border-top: 3px solid #20C997;">
+                        <span class="card-label" style="color: #20C997;">π_linear</span>
+                        <div style="margin: 15px 0;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: #20C997; font-family: var(--font-mono);">66.57%</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-top: 4px;">Engajado no longo prazo</div>
+                        </div>
+                        <div style="height: 1px; background: rgba(255,255,255,0.05); margin: 12px 0;"></div>
+                        <div style="font-size: 1.4rem; font-weight: 700; color: var(--text-secondary); font-family: var(--font-mono);">33.43%</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Disperso no longo prazo</div>
+                    </div>
+                    <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                        <span class="card-label">π_shuffle</span>
+                        <div style="margin: 15px 0;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: var(--accent); font-family: var(--font-mono);">46.33%</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-top: 4px;">Engajado no longo prazo</div>
+                        </div>
+                        <div style="height: 1px; background: rgba(255,255,255,0.05); margin: 12px 0;"></div>
+                        <div style="font-size: 1.4rem; font-weight: 700; color: var(--accent); font-family: var(--font-mono);">53.67%</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Disperso no longo prazo</div>
+                    </div>
+                </div>
+                <div class="code-window" style="width: 100%;">
+                    <div class="code-header">
+                        <div class="code-dots"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div></div>
+                        <span class="code-lang">Python — Estado Estacionário Real</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code>est_linear = np.linalg.<span class="c-func">matrix_power</span>(P_linear, <span class="c-number">50</span>)[<span class="c-number">0</span>]
+est_shuffle = np.linalg.<span class="c-func">matrix_power</span>(P_shuffle, <span class="c-number">50</span>)[<span class="c-number">0</span>]
+<span class="c-comment"># Estacionário Linear  (Engajado): 66.57%</span>
+<span class="c-comment"># Estacionário Shuffle (Engajado): 46.33%</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 11: Impacto em Sistemas de Informação -->
+        <section id="impacto" class="full-width-section" data-sidebar="SISTEMAS DE INFORMAÇÃO" data-indicator="Impacto em S.I.">
             <div class="glow-effect"></div>
 
             <div class="reveal-element" style="width: 100%;">
-                <span class="slide-number">07 / Conectividade</span>
-                <h2 class="slide-title">Impacto em <span>Sistemas de Informação</span>.</h2>
+                <span class="slide-number">11 / Impacto</span>
+                <h2 class="slide-title">Utilidade em <span>Sistemas de Informação</span>.</h2>
                 <p class="slide-description" style="max-width: 800px;">
-                    Como a modelagem estocástica e a análise probabilística impactam diretamente o ecossistema de
-                    Tecnologia da Informação através de três pilares estruturais.
+                    As Cadeias de Markov não são apenas um modelo matemático — elas são uma ferramenta de engenharia aplicada ao design de sistemas inteligentes, com implicações diretas em três pilares da área.
                 </p>
             </div>
 
             <div class="impacto-grid reveal-element reveal-delay-1">
-                <!-- Card 1 -->
                 <div class="premium-card" style="border-top: 3px solid var(--accent);">
                     <span class="card-label">Pilar 1</span>
-                    <h3 class="card-title"
-                        style="color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
-                        Engenharia de Recursos e Data Wrangling</h3>
-                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
-                        Logs brutos (como o histórico do Spotify) são estruturados cronologicamente. A transformação desses logs em uma Cadeia de Markov exemplifica como pipelines de dados e engenharia de recursos (como a função <code>.shift()</code>) são fundamentais em SI para converter dados amorfos em inteligência aplicável.
+                    <h3 class="card-title" style="color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
+                        Engenharia de Dados e Data Wrangling
+                    </h3>
+                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
+                        Logs brutos (como o histórico do Spotify) são estruturados cronologicamente. A transformação desses logs em uma Cadeia de Markov exemplifica como <strong>pipelines de dados</strong> e a operação <code>.shift()</code> convertem dados amorfos em <em>inteligência aplicável</em> — habilidade central em qualquer projeto de SI orientado a dados.
                     </p>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                <div class="premium-card" style="border-top: 3px solid #7B61FF;">
                     <span class="card-label">Pilar 2</span>
-                    <h3 class="card-title"
-                        style="color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
-                        Otimização de Arquitetura de UX (User Experience)</h3>
-                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
-                        Métricas de Produto aplicadas. Decisões algorítmicas (como Shuffle ligado/desligado) alteram diretamente as taxas de atrito (skips) e retenção. Sistemas modernos de SI utilizam esses modelos probabilísticos para desenhar interfaces dinâmicas que preveem o abandono da navegação.
+                    <h3 class="card-title" style="color: #7B61FF; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
+                        Otimização de UX por Métricas de Produto
+                    </h3>
+                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
+                        Decisões algorítmicas (como Shuffle ligado/desligado) alteram diretamente as taxas de atrito e retenção. Sistemas de SI modernos utilizam modelos probabilísticos para <strong>desenhar interfaces dinâmicas</strong> que preveem e reduzem o abandono — transformando comportamento observado em decisão de produto.
                     </p>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="premium-card" style="border-top: 3px solid var(--accent);">
+                <div class="premium-card" style="border-top: 3px solid #20C997;">
                     <span class="card-label">Pilar 3</span>
-                    <h3 class="card-title"
-                        style="color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
-                        Sistemas de Recomendação e Regras de Negócio</h3>
-                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
-                        Decisão orientada por dados. O cálculo de Estado Estacionário fornece insumos matemáticos para regras de negócio dinâmicas. Se o sistema detecta que o usuário entrou no "loop de tédio" (P22 = 73.35%), a recomendação intervém ajustando os pesos do algoritmo para quebrar o ciclo de rejeição.
+                    <h3 class="card-title" style="color: #20C997; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
+                        Sistemas de Recomendação e Regras de Negócio
+                    </h3>
+                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
+                        O Estado Estacionário fornece insumos matemáticos para <strong>regras de negócio dinâmicas</strong>. Se o sistema detecta que o usuário entrou no "loop de tédio" (P₂₂ = 73.35%), o motor de recomendação pode intervir — ajustando os pesos do algoritmo para quebrar o ciclo e restaurar o engajamento antes da sessão encerrar.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇÃO 8: Agradecimento -->
+        <!-- SEÇÃO 12: Agradecimento -->
         <section id="agradecimento" class="hero-section" data-sidebar="AGRADECIMENTO" data-indicator="Fim">
             <div class="glow-effect"></div>
-
             <div class="reveal-element">
-                <span class="slide-number">08 / Fim</span>
+                <span class="slide-number">12 / Fim</span>
                 <h1 class="slide-title" style="font-size: 4.5rem; margin-top: 10px;">Obrigada!</h1>
-                <p class="hero-subtitle" style="color: var(--accent);">Perguntas & Discussão</p>
-
+                <p class="hero-subtitle" style="color: var(--accent);">Perguntas &amp; Discussão</p>
                 <div class="author-box" style="margin-top: 20px;">
                     <div class="author-names">Acsa Silveira, Maria Clara Miguel, Sthefany Bueno</div>
                     <div class="author-institution">Sistemas de Informação • CEFET-MG</div>
                 </div>
             </div>
-
             <button class="btn-primary" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="margin-top: 30px;">
                 Voltar ao Início
                 <svg viewBox="0 0 24 24" style="transform: rotate(-90deg);"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1084,6 +1438,7 @@ steady_shuffle = np.linalg.<span class="c-func">matrix_power</span>(P_shuffle, <
         </section>
 
     </main>
+
 
     <!-- ==========================================================================
        LÓGICA DE PROGRAMAÇÃO DA LANDING PAGE
@@ -1131,7 +1486,7 @@ steady_shuffle = np.linalg.<span class="c-func">matrix_power</span>(P_shuffle, <
 
         // 3. Auxiliar de Rolagem para a Capa (botão rolar)
         function scrollToNextSection() {
-            const nextSec = document.getElementById('dados');
+            const nextSec = document.getElementById('dataset');
             if (nextSec) {
                 nextSec.scrollIntoView({ behavior: 'smooth' });
             }
