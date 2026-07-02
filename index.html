@@ -774,12 +774,56 @@
             </div>
         </section>
 
-        <!-- SEÇÃO 2: Estrutura do Dataset -->
+        
+        
+        <!-- SEÇÃO 2: Motivação -->
+        <section id="motivacao" data-sidebar="MOTIVAÇÃO DO ESTUDO" data-indicator="Motivação">
+            <div class="glow-effect"></div>
+
+            <div class="content-col reveal-element">
+                <span class="slide-number">02 / Motivação</span>
+                <h2 class="slide-title">Motivação do<br><span>Estudo</span>.</h2>
+                <p class="slide-description">
+                    A forma como consumimos música mudou. Plataformas de streaming não são repositórios passivos, mas sistemas complexos movidos por <strong>algoritmos de recomendação</strong> que tentam reter a atenção do usuário a qualquer custo.
+                </p>
+                <div class="verdict-box" style="margin-top: 20px;">
+                    <h4 style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">A Engenharia da Retenção</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+                        Sistemas modernos combinam <strong>Filtragem Colaborativa</strong> e <strong>Análise Baseada em Conteúdo</strong> para ditar a próxima faixa. Este estudo investiga se essas decisões criam ciclos contínuos de engajamento ou, ironicamente, geram um "tédio residual". Como conectaremos no <strong>último bloco sobre a influência do modo de reprodução</strong>, a imposição desses algoritmos altera drasticamente a paciência do ouvinte.
+                    </p>
+                </div>
+            </div>
+
+            <div class="visual-col reveal-element reveal-delay-1">
+                <div class="premium-card" style="border-top: 3px solid #7B61FF; margin-bottom: 20px; padding: 20px 25px;">
+                    <span class="card-label" style="color: #7B61FF;">O Papel dos Algoritmos de Recomendação</span>
+                    <ul class="topic-list" style="gap: 12px; margin-top: 15px;">
+                        <li class="topic-item">
+                            <div class="topic-icon" style="background:rgba(123,97,255,0.1); border-color:rgba(123,97,255,0.3); color:#7B61FF; width: 28px; height: 28px; font-size: 0.7rem;">1</div>
+                            <div class="topic-text"><h4 style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 2px;">Autoplay Dinâmico</h4><p style="font-size: 0.85rem; color: var(--text-secondary);">Gera uma fila infinita baseada no humor inferido da sessão atual, alterando os pesos em tempo real.</p></div>
+                        </li>
+                        <li class="topic-item">
+                            <div class="topic-icon" style="background:rgba(123,97,255,0.1); border-color:rgba(123,97,255,0.3); color:#7B61FF; width: 28px; height: 28px; font-size: 0.7rem;">2</div>
+                            <div class="topic-text"><h4 style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 2px;">Otimização de Taxa de Pulo (Skip Rate)</h4><p style="font-size: 0.85rem; color: var(--text-secondary);">Pesos matemáticos são atualizados a cada Skip para reajustar a recomendação e evitar a perda do ouvinte.</p></div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="premium-card" style="border-top: 3px solid var(--accent); padding: 20px 25px;">
+                    <span class="card-label">A Cadeia de Reações</span>
+                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+                        Através de Cadeias de Markov, provaremos que o comportamento do usuário frente a essas recomendações é uma cadeia interligada, <strong>influenciada fortemente pelas ações passadas e pelas escolhas do sistema</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: Estrutura do Dataset -->
         <section id="dataset" data-sidebar="DATASET" data-indicator="Dataset">
             <div class="glow-effect"></div>
 
             <div class="content-col reveal-element">
-                <span class="slide-number">02 / Dados</span>
+                <span class="slide-number">03 / Dados</span>
                 <h2 class="slide-title">Estrutura Geral do <br><span>Dataset</span>.</h2>
                 <p class="slide-description">
                     Histórico de sessões de streaming do <em>Spotify</em>. Cada linha representa o
@@ -846,12 +890,12 @@
             </div>
         </section>
 
-        <!-- SEÇÃO 3: Pré-processamento -->
+        <!-- SEÇÃO 4: Pré-processamento -->
         <section id="preproc" data-sidebar="PRÉ-PROCESSAMENTO" data-indicator="Pré-processamento">
             <div class="glow-effect"></div>
 
             <div class="content-col reveal-element">
-                <span class="slide-number">03 / Engenharia de Dados</span>
+                <span class="slide-number">04 / Engenharia de Dados</span>
                 <h2 class="slide-title">Limpeza e <br><span>Pré-processamento</span>.</h2>
                 <p class="slide-description">
                     Antes de aplicar Markov, garantimos que os dados estão em <strong>ordem temporal</strong>.
@@ -925,12 +969,12 @@ df = df.<span class="c-func">sort_values</span>(by=<span class="c-string">'ts'</
             </div>
         </section>
 
-        <!-- SEÇÃO 4: Demo 1 — Hipótese do Tédio Residual -->
+        <!-- SEÇÃO 5: Demo 1 — Hipótese do Tédio Residual -->
         <section id="demo1" data-sidebar="DEMONSTRAÇÃO 1" data-indicator="Demonstração 1">
             <div class="glow-effect"></div>
 
             <div class="content-col reveal-element">
-                <span class="slide-number">04 / Demo 1 — Teoria</span>
+                <span class="slide-number">05 / Demo 1 — Teoria</span>
                 <h2 class="slide-title">Modelagem do Tédio<br><span>Análise de Skips</span>.</h2>
                 <p class="slide-description">
                     Investigamos se o ato de pular uma música gera um <strong>"tédio residual"</strong>, aumentando a
@@ -1008,11 +1052,11 @@ df_skip = df.<span class="c-func">dropna</span>(subset=[<span class="c-string">'
             </div>
         </section>
 
-        <!-- SEÇÃO 5: Demo 1 - Matriz de Transição -->
+        <!-- SEÇÃO 6: Demo 1 - Matriz de Transição -->
         <section id="matriz1" data-sidebar="MATRIZ DE TRANSIÇÃO" data-indicator="Matriz Demo 1">
             <div class="glow-effect"></div>
             <div class="content-col reveal-element">
-                <span class="slide-number">05 / Demo 1 — Matriz</span>
+                <span class="slide-number">06 / Demo 1 — Matriz</span>
                 <h2 class="slide-title">Cálculo da Matriz<br><span>de Transição</span>.</h2>
                 <p class="slide-description">Varremos o dataset cronologicamente, contamos a frequência absoluta de cada um dos 4 percursos e normalizamos por linha para obter probabilidades.</p>
                 <div class="premium-card" style="margin-top: 10px;">
@@ -1087,11 +1131,11 @@ P_skip = matriz_contagem.<span class="c-func">div</span>(
             </div>
         </section>
 
-        <!-- SEÇÃO 6: Demo 1 - Inferências de Longo Prazo -->
+        <!-- SEÇÃO 7: Demo 1 - Inferências de Longo Prazo -->
         <section id="inferencias1" data-sidebar="INFERÊNCIAS DEMO 1" data-indicator="Inferências 1">
             <div class="glow-effect"></div>
             <div class="content-col reveal-element">
-                <span class="slide-number">06 / Demo 1 — Inferências</span>
+                <span class="slide-number">07 / Demo 1 — Inferências</span>
                 <h2 class="slide-title">Análise de<br><span>Longo Prazo</span>.</h2>
                 <p class="slide-description">Usando álgebra matricial do NumPy, projetamos cenários futuros com potências da matriz (P^n) e calculamos o estado estacionário π onde <em>π·P = π</em>.</p>
                 <div class="code-window">
@@ -1147,11 +1191,11 @@ pi_pulou = P_est[<span class="c-number">0</span>, <span class="c-number">1</span
             </div>
         </section>
 
-        <!-- SEÇÃO 7: Demo 1 - Análise de Resultados -->
+        <!-- SEÇÃO 8: Demo 1 - Análise de Resultados -->
         <section id="analise1" data-sidebar="ANÁLISE DEMO 1" data-indicator="Análise 1">
             <div class="glow-effect"></div>
             <div class="content-col reveal-element">
-                <span class="slide-number">07 / Demo 1 — Resultados</span>
+                <span class="slide-number">08 / Demo 1 — Resultados</span>
                 <h2 class="slide-title">Cascatas de<br><span>Tédio Confirmadas</span>.</h2>
                 <p class="slide-description">Os dados empíricos revelam quatro comportamentos-chave derivados da matriz de transição observada.</p>
                 <ul class="topic-list">
@@ -1201,11 +1245,11 @@ pi_pulou = P_est[<span class="c-number">0</span>, <span class="c-number">1</span
             </div>
         </section>
 
-        <!-- SEÇÃO 8: Demo 2 - Hipótese Shuffle vs Linear -->
+        <!-- SEÇÃO 9: Demo 2 - Hipótese Shuffle vs Linear -->
         <section id="demo2" data-sidebar="DEMONSTRAÇÃO 2" data-indicator="Demonstração 2">
             <div class="glow-effect"></div>
             <div class="content-col reveal-element">
-                <span class="slide-number">08 / Demo 2 — Teoria</span>
+                <span class="slide-number">09 / Demo 2 — Teoria</span>
                 <h2 class="slide-title">O Impacto do<br><span>Modo Shuffle</span>.</h2>
                 <p class="slide-description">O modo <strong>Linear</strong> mantém engajamento previsível. O modo <strong>Shuffle</strong> introduz o elemento surpresa — pode aumentar ou gerar dispersão conforme a "vibe" do usuário.</p>
                 <ul class="topic-list">
@@ -1251,11 +1295,11 @@ df_shuffle = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-ke
             </div>
         </section>
 
-        <!-- SEÇÃO 9: Demo 2 - Matrizes Comparativas -->
+        <!-- SEÇÃO 10: Demo 2 - Matrizes Comparativas -->
         <section id="matrizes2" data-sidebar="MATRIZES LINEAR × SHUFFLE" data-indicator="Matrizes Demo 2">
             <div class="glow-effect"></div>
             <div class="content-col reveal-element">
-                <span class="slide-number">09 / Demo 2 — Matrizes</span>
+                <span class="slide-number">10 / Demo 2 — Matrizes</span>
                 <h2 class="slide-title">Duas Matrizes,<br><span>Duas Realidades</span>.</h2>
                 <p class="slide-description">Dois universos paralelos no mesmo aplicativo. Ao comparar as matrizes de transição, extraímos observações críticas sobre retenção e dispersão.</p>
                 <ul class="topic-list">
@@ -1321,11 +1365,11 @@ df_shuffle = df[df[<span class="c-string">'shuffle'</span>] == <span class="c-ke
             </div>
         </section>
 
-        <!-- SEÇÃO 10: Demo 2 - Conclusão Comparativa -->
+        <!-- SEÇÃO 11: Demo 2 - Conclusão Comparativa -->
         <section id="conclusao" data-sidebar="VEREDITO FINAL" data-indicator="Conclusão">
             <div class="glow-effect"></div>
             <div class="content-col reveal-element">
-                <span class="slide-number">10 / Demo 2 — Conclusão</span>
+                <span class="slide-number">11 / Demo 2 — Conclusão</span>
                 <h2 class="slide-title">Conclusão:<br><span>Linear vs. Shuffle</span>.</h2>
                 <p class="slide-description">Ao elevar ambas as matrizes a P⁵⁰ (<code>np.linalg.matrix_power</code>), determinamos o comportamento limite de cada modo de reprodução.</p>
                 <div class="verdict-box" style="margin-top: 0;">
@@ -1374,12 +1418,12 @@ est_shuffle = np.linalg.<span class="c-func">matrix_power</span>(P_shuffle, <spa
             </div>
         </section>
 
-        <!-- SEÇÃO 11: Impacto em Sistemas de Informação -->
+        <!-- SEÇÃO 12: Impacto em Sistemas de Informação -->
         <section id="impacto" class="full-width-section" data-sidebar="SISTEMAS DE INFORMAÇÃO" data-indicator="Impacto em S.I.">
             <div class="glow-effect"></div>
 
             <div class="reveal-element" style="width: 100%;">
-                <span class="slide-number">11 / Impacto</span>
+                <span class="slide-number">12 / Impacto</span>
                 <h2 class="slide-title">Utilidade em <span>Sistemas de Informação</span>.</h2>
                 <p class="slide-description" style="max-width: 800px;">
                     As Cadeias de Markov não são apenas um modelo matemático — elas são uma ferramenta de engenharia aplicada ao design de sistemas inteligentes, com implicações diretas em três pilares da área.
@@ -1419,11 +1463,11 @@ est_shuffle = np.linalg.<span class="c-func">matrix_power</span>(P_shuffle, <spa
             </div>
         </section>
 
-        <!-- SEÇÃO 12: Agradecimento -->
+        <!-- SEÇÃO 13: Agradecimento -->
         <section id="agradecimento" class="hero-section" data-sidebar="AGRADECIMENTO" data-indicator="Fim">
             <div class="glow-effect"></div>
             <div class="reveal-element">
-                <span class="slide-number">12 / Fim</span>
+                <span class="slide-number">13 / Fim</span>
                 <h1 class="slide-title" style="font-size: 4.5rem; margin-top: 10px;">Obrigada!</h1>
                 <p class="hero-subtitle" style="color: var(--accent);">Perguntas &amp; Discussão</p>
                 <div class="author-box" style="margin-top: 20px;">
